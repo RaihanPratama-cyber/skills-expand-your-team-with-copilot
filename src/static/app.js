@@ -25,13 +25,60 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeLoginModal = document.querySelector(".close-login-modal");
   const loginMessage = document.getElementById("login-message");
 
+  // Theme controls
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeIcon = document.getElementById("theme-icon");
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = theme;
+    themeIcon.textContent = isDark ? "☀️" : "🌙";
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+    themeToggle.setAttribute(
+      "title",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+  }
+
+  applyTheme(document.documentElement.dataset.theme || "light");
+  themeToggle.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", nextTheme);
+    applyTheme(nextTheme);
+  });
+
   // Activity categories with corresponding colors
   const activityTypes = {
-    sports: { label: "Sports", color: "#e8f5e9", textColor: "#2e7d32" },
-    arts: { label: "Arts", color: "#f3e5f5", textColor: "#7b1fa2" },
-    academic: { label: "Academic", color: "#e3f2fd", textColor: "#1565c0" },
-    community: { label: "Community", color: "#fff3e0", textColor: "#e65100" },
-    technology: { label: "Technology", color: "#e8eaf6", textColor: "#3949ab" },
+    sports: {
+      label: "Sports",
+      color: "var(--tag-sports-bg)",
+      textColor: "var(--tag-sports-text)",
+    },
+    arts: {
+      label: "Arts",
+      color: "var(--tag-arts-bg)",
+      textColor: "var(--tag-arts-text)",
+    },
+    academic: {
+      label: "Academic",
+      color: "var(--tag-academic-bg)",
+      textColor: "var(--tag-academic-text)",
+    },
+    community: {
+      label: "Community",
+      color: "var(--tag-community-bg)",
+      textColor: "var(--tag-community-text)",
+    },
+    technology: {
+      label: "Technology",
+      color: "var(--tag-technology-bg)",
+      textColor: "var(--tag-technology-text)",
+    },
   };
 
   // State for activities and filters
@@ -700,11 +747,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const cancelBtn = confirmDialog.querySelector("#cancel-button");
       const confirmBtn = confirmDialog.querySelector("#confirm-button");
 
-      cancelBtn.style.backgroundColor = "#f1f1f1";
-      cancelBtn.style.color = "#333";
-
-      confirmBtn.style.backgroundColor = "#dc3545";
-      confirmBtn.style.color = "white";
+      cancelBtn.classList.add("cancel-btn");
+      confirmBtn.classList.add("confirm-btn");
     }
 
     // Set the message

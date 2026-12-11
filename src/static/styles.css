@@ -30,6 +30,78 @@
   --error-light: #ffebee;
   --info: #0c5460;
   --info-light: #d1ecf1;
+
+  --tag-sports-bg: #e8f5e9;
+  --tag-sports-text: #2e7d32;
+  --tag-arts-bg: #f3e5f5;
+  --tag-arts-text: #7b1fa2;
+  --tag-academic-bg: #e3f2fd;
+  --tag-academic-text: #1565c0;
+  --tag-community-bg: #fff3e0;
+  --tag-community-text: #e65100;
+  --tag-technology-bg: #e8eaf6;
+  --tag-technology-text: #3949ab;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #3949ab;
+  --primary-light: #5c6bc0;
+  --primary-dark: #283593;
+  --primary-text: #ffffff;
+
+  --secondary: #ff8f00;
+  --secondary-light: #ffb74d;
+  --secondary-dark: #e65100;
+  --secondary-text: #ffffff;
+
+  --background: #121826;
+  --surface: #1e293b;
+  --text-primary: #e5e7eb;
+  --text-secondary: #b6c0cf;
+  --border: #3b4758;
+  --border-light: #303b4c;
+  --border-focus: #536174;
+
+  --success: #81c784;
+  --success-light: #263d2b;
+  --warning: #ffb74d;
+  --warning-light: #4a3b20;
+  --error: #ef5350;
+  --error-light: #4b2727;
+  --info: #80deea;
+  --info-light: #23384a;
+
+  --tag-sports-bg: #263d2b;
+  --tag-sports-text: #a5d6a7;
+  --tag-arts-bg: #432b46;
+  --tag-arts-text: #ce93d8;
+  --tag-academic-bg: #23384a;
+  --tag-academic-text: #90caf9;
+  --tag-community-bg: #4a3b20;
+  --tag-community-text: #ffcc80;
+  --tag-technology-bg: #30354f;
+  --tag-technology-text: #c5cae9;
+}
+
+body,
+header,
+section,
+.sidebar-filters,
+.activity-card,
+.modal-content,
+.search-box input {
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+input,
+textarea,
+select {
+  color: var(--text-primary);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
 }
 
 * {
@@ -617,6 +689,9 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #user-status {
@@ -663,4 +738,18 @@ footer {
 
 #logout-button:hover {
   background-color: rgba(255, 255, 255, 0.3);
+}
+
+.cancel-btn,
+.confirm-btn {
+  color: var(--text-primary);
+}
+
+.cancel-btn {
+  background-color: var(--border-light);
+}
+
+.confirm-btn {
+  background-color: var(--error);
+  color: #ffffff;
 }
