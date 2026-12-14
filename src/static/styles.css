@@ -259,7 +259,41 @@ section h3 {
   margin-top: auto;
   padding-top: 10px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  gap: 8px;
+}
+
+.activity-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.activity-share-actions a,
+.activity-share-actions button {
+  flex: 1;
+  min-width: 70px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: white;
+  font-size: 0.75rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.activity-share-actions a {
+  background-color: var(--primary);
+}
+
+.activity-share-actions button {
+  background-color: var(--text-secondary);
+}
+
+.activity-share-actions a:hover,
+.activity-share-actions button:hover {
+  filter: brightness(1.15);
 }
 
 /* Activity Tag */
