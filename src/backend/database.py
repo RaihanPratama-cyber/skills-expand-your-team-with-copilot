@@ -37,6 +37,7 @@ def init_database():
 initial_activities = {
     "Chess Club": {
         "description": "Learn strategies and compete in chess tournaments",
+        "difficulty": "Beginner",
         "schedule": "Mondays and Fridays, 3:15 PM - 4:45 PM",
         "schedule_details": {
             "days": ["Monday", "Friday"],
@@ -48,6 +49,7 @@ initial_activities = {
     },
     "Programming Class": {
         "description": "Learn programming fundamentals and build software projects",
+        "difficulty": "Beginner",
         "schedule": "Tuesdays and Thursdays, 7:00 AM - 8:00 AM",
         "schedule_details": {
             "days": ["Tuesday", "Thursday"],
@@ -59,6 +61,7 @@ initial_activities = {
     },
     "Morning Fitness": {
         "description": "Early morning physical training and exercises",
+        "difficulty": "Beginner",
         "schedule": "Mondays, Wednesdays, Fridays, 6:30 AM - 7:45 AM",
         "schedule_details": {
             "days": ["Monday", "Wednesday", "Friday"],
@@ -70,6 +73,7 @@ initial_activities = {
     },
     "Soccer Team": {
         "description": "Join the school soccer team and compete in matches",
+        "difficulty": "Intermediate",
         "schedule": "Tuesdays and Thursdays, 3:30 PM - 5:30 PM",
         "schedule_details": {
             "days": ["Tuesday", "Thursday"],
@@ -81,6 +85,7 @@ initial_activities = {
     },
     "Basketball Team": {
         "description": "Practice and compete in basketball tournaments",
+        "difficulty": "Intermediate",
         "schedule": "Wednesdays and Fridays, 3:15 PM - 5:00 PM",
         "schedule_details": {
             "days": ["Wednesday", "Friday"],
@@ -92,6 +97,7 @@ initial_activities = {
     },
     "Art Club": {
         "description": "Explore various art techniques and create masterpieces",
+        "difficulty": "Beginner",
         "schedule": "Thursdays, 3:15 PM - 5:00 PM",
         "schedule_details": {
             "days": ["Thursday"],
@@ -103,6 +109,7 @@ initial_activities = {
     },
     "Drama Club": {
         "description": "Act, direct, and produce plays and performances",
+        "difficulty": "Beginner",
         "schedule": "Mondays and Wednesdays, 3:30 PM - 5:30 PM",
         "schedule_details": {
             "days": ["Monday", "Wednesday"],
@@ -114,6 +121,7 @@ initial_activities = {
     },
     "Math Club": {
         "description": "Solve challenging problems and prepare for math competitions",
+        "difficulty": "Advanced",
         "schedule": "Tuesdays, 7:15 AM - 8:00 AM",
         "schedule_details": {
             "days": ["Tuesday"],
@@ -125,6 +133,7 @@ initial_activities = {
     },
     "Debate Team": {
         "description": "Develop public speaking and argumentation skills",
+        "difficulty": "Intermediate",
         "schedule": "Fridays, 3:30 PM - 5:30 PM",
         "schedule_details": {
             "days": ["Friday"],
@@ -136,6 +145,7 @@ initial_activities = {
     },
     "Weekend Robotics Workshop": {
         "description": "Build and program robots in our state-of-the-art workshop",
+        "difficulty": "Advanced",
         "schedule": "Saturdays, 10:00 AM - 2:00 PM",
         "schedule_details": {
             "days": ["Saturday"],
@@ -147,6 +157,7 @@ initial_activities = {
     },
     "Science Olympiad": {
         "description": "Weekend science competition preparation for regional and state events",
+        "difficulty": "Advanced",
         "schedule": "Saturdays, 1:00 PM - 4:00 PM",
         "schedule_details": {
             "days": ["Saturday"],
@@ -158,6 +169,7 @@ initial_activities = {
     },
     "Sunday Chess Tournament": {
         "description": "Weekly tournament for serious chess players with rankings",
+        "difficulty": "Advanced",
         "schedule": "Sundays, 2:00 PM - 5:00 PM",
         "schedule_details": {
             "days": ["Sunday"],
