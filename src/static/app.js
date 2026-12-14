@@ -29,6 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Theme controls
   const themeToggle = document.getElementById("theme-toggle");
   const themeIcon = document.getElementById("theme-icon");
+  const sharedActivity = new URLSearchParams(window.location.search).get(
+    "activity"
+  );
 
   function applyTheme(theme) {
     const isDark = theme === "dark";
@@ -85,7 +88,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // State for activities and filters
   let allActivities = {};
   let currentFilter = "all";
-  let searchQuery = "";
+  let searchQuery = sharedActivity || "";
+  if (sharedActivity) {
+    searchInput.value = sharedActivity;
+  }
   let currentDay = "";
   let currentTimeRange = "";
   let currentDifficulty = "";
@@ -542,6 +548,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderActivityCard(name, details) {
     const activityCard = document.createElement("div");
     activityCard.className = "activity-card";
+    activityCard.id = `activity-${encodeURIComponent(name)}`;
 
     // Calculate spots and capacity
     const totalSpots = details.max_participants;
@@ -564,6 +571,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Format the schedule using the new helper function
     const formattedSchedule = formatSchedule(details);
+    const activityUrl = new URL(window.location.href);
+    activityUrl.searchParams.set("activity", name);
+    activityUrl.hash = "";
+    const shareText = `Join me at ${name} at Mergington High School! ${formattedSchedule}`;
+    const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+      activityUrl.href
+    )}&quote=${encodeURIComponent(shareText)}`;
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
+      `${shareText} ${activityUrl.href}`
+    )}`;
 
     // Create activity tag
     const tagHtml = `
@@ -634,6 +651,21 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         `
         }
+        <div class="activity-share-actions" aria-label="Share this activity">
+          <a
+            href="${facebookUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share ${name} on Facebook"
+          >Facebook</a>
+          <a
+            href="${whatsappUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share ${name} on WhatsApp"
+          >WhatsApp</a>
+          <button class="copy-activity-link" type="button">Copy link</button>
+        </div>
       </div>
     `;
 
@@ -652,6 +684,21 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
     }
+
+    activityCard
+      .querySelector(".copy-activity-link")
+      .addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(activityUrl.href);
+          showMessage(
+            `Link to ${name} copied. Share it with your friends!`,
+            "success"
+          );
+        } catch (error) {
+          showMessage("Could not copy the link. Please try again.", "error");
+          console.error("Error copying activity link:", error);
+        }
+      });
 
     activitiesList.appendChild(activityCard);
   }
